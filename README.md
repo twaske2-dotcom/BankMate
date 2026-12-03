@@ -1,504 +1,369 @@
-# 🏦 BankMate – Personal Banking App
-
-<p align="center">
-  <b>💳 Modern & Premium Personal Banking Android Application</b>
-</p>
-
-<p align="center">
-  Built with Kotlin and XML using Android Studio
-</p>
+# BANKMATE – PERSONAL BANKING APP
+## Modern Personal Banking Android Application
 
 ---
 
-## 📌 Project Overview
+## 1. Project Overview
 
 BankMate is a modern personal banking Android application developed using **Kotlin and XML** in **Android Studio**.
 
-The application provides basic banking services such as **Account Details, Fund Transfer, Transaction History, and Transaction Notifications** through a clean, attractive, and user-friendly interface.
+The application provides basic banking services such as **Account Details, Fund Transfer, Transaction History and Transaction Notifications** through a clean, premium and user-friendly fintech interface.
 
-The project demonstrates important Android development concepts including **Activities, Fragments, Explicit Intents, UI Components, Notifications, Input Validation, and Activity Lifecycle methods**.
+The project demonstrates important Android development concepts including **Activities, Fragments, Explicit Intents, RecyclerView, Notifications, Input Validation and Activity Lifecycle methods**.
 
-> ⚠️ **Disclaimer:**
-> This application is developed for academic and educational purposes.
-> It simulates banking transactions and does not process real money transfers or connect to actual banking systems.
+> ⚠️ **Disclaimer:** This application is developed for academic and educational purposes. It simulates banking transactions and does not process real money transfers or connect to any real banking system.
 
 ---
 
-## ✨ Features
+## 2. Project Features
 
-### 🏦 Account Dashboard
+### A. Account Dashboard
 
-* Customer name display
-* Masked account number
-* Available balance
-* Banking service navigation
-* Premium card-based interface
+- Customer Name Display
+- Masked Account Number
+- Available Balance
+- Banking Service Navigation
+- Premium Card-Based Interface
 
-### 📋 Account Details
+### B. Account Details
 
-* Customer name
-* Account number
-* Account type
-* Available balance
-* Modern account information card
+- Customer Name
+- Account Number
+- Account Type
+- Available Balance
 
-### 💸 Fund Transfer
+### C. Fund Transfer
 
-* Beneficiary name input
-* Account number input
-* Transfer amount input
-* IMPS, NEFT, and UPI selection
-* Input validation
-* Transfer confirmation
+- Beneficiary Name Input
+- Account Number Input
+- Transfer Amount Input
+- IMPS, NEFT and UPI Selection
+- Input Validation
+- Sufficient Balance Check
+- Balance Deduction after Transfer
+- Transfer Confirmation
 
-### 📄 Transaction Details
+### D. Transaction Details
 
-* Transaction success message
-* Beneficiary details
-* Account number
-* Transfer amount
-* Transfer mode
-* Transaction status
-* Done button
+- Transaction Success Message
+- Beneficiary Details
+- Transfer Amount and Mode
+- Transaction Status
+- Done Button
 
-### 🔔 Notifications
+### E. Transaction History
 
-* Transaction success notification
-* NotificationManager
-* NotificationChannel
-* Android notification permission handling
-* Notification displayed after successful simulated transaction
+- Transaction Records (RecyclerView)
+- Amount, Mode and Status
+- Transaction Cards
 
-### 📜 Transaction History
+### F. Notifications
 
-* Sample transaction records
-* Transaction amount
-* Transfer mode
-* Transaction status
-* Attractive transaction cards
+- Transaction Success Notification
+- NotificationManager and NotificationChannel
+- Android 13+ Notification Permission Handling
 
-### 🔄 Activity Lifecycle
+### G. Activity Lifecycle
 
-* `onCreate()`
-* `onStart()`
-* `onResume()`
-* `onPause()`
-* `onStop()`
-* `onDestroy()`
-* Logcat lifecycle monitoring
+- `onCreate()`, `onStart()`, `onResume()`, `onPause()`, `onStop()`, `onDestroy()`
+- Lifecycle Monitoring in Logcat
 
 ---
 
-## 🛠️ Technologies Used
+## 3. Technology Stack
 
-| Technology          | Purpose                               |
-| ------------------- | ------------------------------------- |
-| Kotlin              | Application development               |
-| Android Studio      | Development environment               |
-| XML                 | User interface design                 |
-| Android SDK         | Android development                   |
-| Activities          | Screen management                     |
-| Fragments           | Modular UI sections                   |
-| Explicit Intent     | Activity navigation and data transfer |
-| NotificationManager | Notifications                         |
-| NotificationChannel | Notification channel management       |
-| Logcat              | Debugging and lifecycle monitoring    |
-| Material Components | Modern UI design                      |
+### Frontend
 
----
+- Kotlin
+- XML Layouts
+- Material Components
+- CardView
+- RecyclerView
+- ConstraintLayout
 
-## 🎨 UI Design
+### Android Components
 
-BankMate follows a **modern and premium fintech banking design**.
+- Activities
+- Fragments (AndroidX Fragment KTX)
+- Explicit Intents and Intent Extras
+- NotificationManager
+- NotificationChannel
+- Logcat
 
-### Design Highlights
+### Data
 
-* Clean and professional layout
-* Modern banking dashboard
-* Rounded cards and buttons
-* Consistent typography
-* Attractive color palette
-* User-friendly input fields
-* Responsive XML layouts
-* Premium transaction summary cards
-* Clear navigation
-* Professional banking interface
+- In-Memory Account Repository (Kotlin `object`)
+
+### Development Tools
+
+- Android Studio
+- Android SDK (Min SDK 24, Target SDK 34)
+- Gradle (Kotlin DSL)
+- Git
+- GitHub
 
 ---
 
-## 📱 Application Screens
+## 4. Project Architecture
 
-The application includes:
-
-1. Account Dashboard
-2. Account Details
-3. Fund Transfer
-4. Transaction History
-5. Transaction Details / Success Screen
-6. Transaction Notification
-
----
-
-## 🏗️ Application Architecture
-
-The application uses an **Activity + Fragment-based structure**.
+The application uses an **Activity + Fragment-based** architecture.
 
 ```text
-MainActivity
-│
-├── AccountDetailsFragment
-│
-├── FundTransferFragment
-│       │
-│       └── Confirm Transfer
-│               │
-│               └── Explicit Intent
-│                       │
-│                       └── TransactionActivity
-│
-└── TransactionHistoryFragment
+                    BANKMATE APP
+                         |
+                         v
+                    MainActivity
+                  (Account Dashboard)
+                         |
+        +----------------+----------------+
+        |                |                |
+        v                v                v
+ AccountDetails     FundTransfer    TransactionHistory
+    Fragment          Fragment          Fragment
+                         |                |
+                         |                v
+                         |        TransactionAdapter
+                         |          (RecyclerView)
+                         v
+                 Input Validation
+                         |
+                         v
+                AccountRepository
+           (Balance Check and Deduction)
+                         |
+                         v
+                  Explicit Intent
+                  (Intent Extras)
+                         |
+                         v
+                TransactionActivity
+                         |
+                         v
+              Success Notification
+         (NotificationManager + Channel)
 ```
 
 ---
 
-## 📂 Project Structure
+## 5. Complete Project Structure
+
+Launcher icons and drawables are not listed.
 
 ```text
 BankMate/
 │
+├── .gitignore
+├── build.gradle.kts
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+├── local.properties
+├── README.md
+├── settings.gradle.kts
+├── .idea/
+│   ├── .gitignore
+│   ├── AndroidProjectSystem.xml
+│   ├── compiler.xml
+│   ├── deploymentTargetSelector.xml
+│   ├── gradle.xml
+│   ├── markdown.xml
+│   ├── migrations.xml
+│   ├── misc.xml
+│   ├── runConfigurations.xml
+│   ├── vcs.xml
+│   └── caches/
+│       └── deviceStreaming.xml
+│
 ├── app/
+│   ├── build.gradle.kts
+│   ├── proguard-rules.pro
 │   └── src/
 │       └── main/
+│           ├── AndroidManifest.xml
+│           ├── java/
+│           │   └── com/
+│           │       └── example/
+│           │           └── bankmate/
+│           │               ├── MainActivity.kt
+│           │               ├── TransactionActivity.kt
+│           │               ├── adapter/
+│           │               │   └── TransactionAdapter.kt
+│           │               │
+│           │               ├── fragments/
+│           │               │   ├── AccountDetailsFragment.kt
+│           │               │   ├── FundTransferFragment.kt
+│           │               │   └── TransactionHistoryFragment.kt
+│           │               │
+│           │               └── model/
+│           │                   ├── AccountRepository.kt
+│           │                   └── Transaction.kt
 │           │
-│           ├── java/com/example/bankmate/
-│           │   │
-│           │   ├── MainActivity.kt
-│           │   ├── TransactionActivity.kt
-│           │   │
-│           │   ├── fragments/
-│           │   │   ├── AccountDetailsFragment.kt
-│           │   │   ├── FundTransferFragment.kt
-│           │   │   └── TransactionHistoryFragment.kt
-│           │   │
-│           │   └── model/
-│           │       └── Transaction.kt
-│           │
-│           ├── res/
-│           │   ├── layout/
-│           │   │   ├── activity_main.xml
-│           │   │   ├── activity_transaction.xml
-│           │   │   ├── fragment_account_details.xml
-│           │   │   ├── fragment_fund_transfer.xml
-│           │   │   └── fragment_transaction_history.xml
-│           │   │
-│           │   ├── drawable/
-│           │   ├── mipmap/
-│           │   │
-│           │   └── values/
-│           │       ├── colors.xml
-│           │       ├── strings.xml
-│           │       └── themes.xml
-│           │
-│           └── AndroidManifest.xml
+│           └── res/
+│               ├── layout/
+│               │   ├── activity_main.xml
+│               │   ├── activity_transaction.xml
+│               │   ├── fragment_account_details.xml
+│               │   ├── fragment_fund_transfer.xml
+│               │   ├── fragment_transaction_history.xml
+│               │   └── item_transaction.xml
+│               │
+│               └── values/
+│                   ├── colors.xml
+│                   ├── strings.xml
+│                   └── themes.xml
 │
-└── build.gradle.kts
+└── gradle/
+    └── wrapper/
+        └── gradle-wrapper.properties
 ```
 
 ---
 
-## 🔄 Application Workflow
+## 6. Prerequisites
 
-### 1. Open Application
+### Required Software
 
-The user opens BankMate and views the account dashboard.
-
-### 2. View Account Details
-
-The user selects **Account Details** to view account information.
-
-### 3. Fund Transfer
-
-The user opens **Fund Transfer** and enters:
-
-* Beneficiary Name
-* Account Number
-* Transfer Amount
-* Transfer Mode
-
-### 4. Confirm Transfer
-
-The application validates the entered information.
-
-### 5. Open Transaction Activity
-
-The application uses an **Explicit Intent** to open `TransactionActivity`.
-
-### 6. Display Transaction Details
-
-`TransactionActivity` displays the transaction information and transaction status.
-
-### 7. Notification
-
-A notification is generated after the successful simulated transaction.
-
-### 8. Done
-
-The user clicks the **Done** button to return to the previous screen.
+- Android Studio
+- Android SDK (API 24 or higher)
+- Java JDK 17
+- Git
 
 ---
 
-## 🧩 Android Components Used
+## 7. Setup and Run
 
-### Activities
+### Step 1: Clone the Repository
 
-* `MainActivity`
-* `TransactionActivity`
+```bash
+git clone https://github.com/twaske2-dotcom/BankMate.git
+```
 
-### Fragments
+### Step 2: Open in Android Studio
 
-* `AccountDetailsFragment`
-* `FundTransferFragment`
-* `TransactionHistoryFragment`
+Open the `BankMate` folder in Android Studio and let Gradle sync.
 
-### UI Components
+### Step 3: Run Application
 
-* `TextView`
-* `EditText`
-* `Button`
-* `RadioGroup`
-* `RadioButton`
-* Card-based layouts
+Run the app on an emulator or Android device (Android 7.0 or higher).
 
-### Android Features
+### Step 4: Build APK
 
-* Explicit Intent
-* Intent Extras
-* NotificationManager
-* NotificationChannel
-* Activity Lifecycle
-* Logcat
-* Input Validation
+**Windows:**
 
----
+```powershell
+.\gradlew.bat assembleDebug
+```
 
-## 🔐 Input Validation
+**Linux/macOS:**
 
-The Fund Transfer screen validates user input before processing the transaction.
+```bash
+./gradlew assembleDebug
+```
 
-The application checks:
+### APK Output
 
-* Beneficiary name is not empty.
-* Account number is not empty.
-* Transfer amount is entered.
-* Transfer amount is valid.
-* Transfer amount is greater than zero.
-* Transfer mode is selected.
-
-If the input is invalid, the application displays an appropriate error message.
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
 
 ---
 
-## 📤 Intent Implementation
+## 8. Application Workflow
 
-BankMate uses an **Explicit Intent** to open `TransactionActivity` and transfers transaction data using Intent Extras.
+1. The user opens BankMate and views the **Account Dashboard**.
+2. The user opens **Account Details** to view account information.
+3. The user opens **Fund Transfer** and enters the beneficiary name, account number, amount and transfer mode.
+4. The application **validates** the input and checks the available balance.
+5. An **Explicit Intent** opens `TransactionActivity` with the transfer details.
+6. `TransactionActivity` shows the transaction details and status.
+7. A **notification** is shown after the successful simulated transaction.
+8. The user taps **Done** to return.
+
+---
+
+## 9. Input Validation
+
+The Fund Transfer screen checks that:
+
+- Beneficiary name is not empty
+- Account number is not empty
+- Transfer amount is entered and valid
+- Transfer amount is greater than zero
+- Transfer amount is not more than the available balance
+- Transfer mode is selected
+
+If the input is invalid, an appropriate error message is shown.
+
+---
+
+## 10. Intent Implementation
+
+BankMate uses an **Explicit Intent** to open `TransactionActivity` and passes transaction data using Intent Extras.
 
 ```kotlin
-val intent = Intent(
-    requireContext(),
-    TransactionActivity::class.java
-)
-
-intent.putExtra(
-    "beneficiary",
-    beneficiary.text.toString()
-)
-
-intent.putExtra(
-    "account",
-    account.text.toString()
-)
-
-intent.putExtra(
-    "amount",
-    amount.text.toString()
-)
-
-intent.putExtra(
-    "mode",
-    mode
-)
-
+val intent = Intent(requireContext(), TransactionActivity::class.java)
+intent.putExtra("beneficiary", beneficiary.text.toString())
+intent.putExtra("account", account.text.toString())
+intent.putExtra("amount", amount.text.toString())
+intent.putExtra("mode", mode)
 startActivity(intent)
 ```
 
-The following information is transferred:
-
-* Beneficiary Name
-* Account Number
-* Transfer Amount
-* Transfer Mode
-
 ---
 
-## 🔔 Notification Implementation
-
-The application generates a notification after a successful simulated transaction.
+## 11. Notification Implementation
 
 ### Notification Features
 
-* `NotificationManager`
-* `NotificationChannel`
-* Android notification permission handling
-* Transaction success message
-* Notification displayed after successful transfer
+- `NotificationManager`
+- `NotificationChannel`
+- `POST_NOTIFICATIONS` permission handling (Android 13+)
+- Transaction success message
 
 ### Example Notification
 
 ```text
 BankMate
-
 Transaction successful
 ```
 
-The notification informs the user that the simulated transaction has been completed successfully.
-
 ---
 
-## 🔄 Activity Lifecycle
+## 12. Activity Lifecycle
 
-The application demonstrates the following Activity Lifecycle methods:
-
-* `onCreate()`
-* `onStart()`
-* `onResume()`
-* `onPause()`
-* `onStop()`
-* `onDestroy()`
-
-Lifecycle messages are displayed in **Android Studio Logcat** using the `Log.d()` method.
-
-### Example
+Lifecycle messages are written to **Logcat** using `Log.d()`.
 
 ```kotlin
-Log.d(
-    "BankMate",
-    "onResume called"
-)
+Log.d("BankMate", "onResume called")
 ```
 
-These lifecycle methods help demonstrate how an Android Activity behaves during different stages of its execution.
+This shows how an Android Activity behaves during different stages of its execution.
 
 ---
 
-## 🚀 How to Run the Project
+## 13. Future Enhancements
 
-### Step 1: Install Android Studio
-
-Download and install **Android Studio** on your computer.
-
-### Step 2: Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
-
-### Step 3: Open the Project
-
-1. Open Android Studio.
-2. Select **Open**.
-3. Choose the **BankMate** project folder.
-4. Wait for Gradle synchronization to complete.
-
-### Step 4: Connect a Device
-
-You can use:
-
-* Android Emulator
-* Physical Android Device
-
-For a physical device, enable **Developer Options** and **USB Debugging**.
-
-### Step 5: Run the Application
-
-1. Select the target device.
-2. Click the **Run ▶** button.
-3. Wait for the application to build.
-4. Test the BankMate application.
+- User Login with PIN / Biometric Authentication
+- Room Database for Saving Transactions
+- Real Bank API Integration (Sandbox)
+- QR Code UPI Payments
+- Account Statement PDF Export
+- Dark Mode
 
 ---
 
-## 🧪 Testing
+## 14. Conclusion
 
-| Test Case                     | Expected Result                               |
-| ----------------------------- | --------------------------------------------- |
-| Open application              | Dashboard is displayed                        |
-| Click Account Details         | Account Details Fragment opens                |
-| Click Fund Transfer           | Fund Transfer Fragment opens                  |
-| Enter valid transfer data     | Data is accepted                              |
-| Leave required fields empty   | Validation message appears                    |
-| Enter invalid transfer amount | Validation message appears                    |
-| Select IMPS                   | IMPS mode is selected                         |
-| Select NEFT                   | NEFT mode is selected                         |
-| Select UPI                    | UPI mode is selected                          |
-| Click Confirm Transfer        | TransactionActivity opens                     |
-| View transaction details      | Transaction data is displayed                 |
-| Complete simulated transfer   | Transaction success notification is generated |
-| Click Done                    | Previous screen is displayed                  |
-| Check Logcat                  | Lifecycle messages appear                     |
+BankMate is a modern personal banking Android application that demonstrates account management, fund transfer, transaction history and notifications in a clean fintech interface.
+
+The project combines Kotlin, XML, Fragments, Explicit Intents, RecyclerView and Android Notifications to show core Android development concepts in a real-world banking scenario.
 
 ---
 
-## 📸 Screenshots
+## Author
 
-Add your actual application screenshots below.
-
-### 🏠 Account Dashboard
-
-<img width="732" height="1600" alt="dash" src="https://github.com/user-attachments/assets/d7ae8f04-4335-4f9c-92fd-9f696627f99e" />
-
-
-### 📋 Account Details
-
-<img width="732" height="1600" alt="acc" src="https://github.com/user-attachments/assets/6858ae96-2b89-4013-a2ef-787754308eb0" />
-
-
-### 💸 Fund Transfer
-
-<img width="732" height="1600" alt="fund" src="https://github.com/user-attachments/assets/e1aee286-d6f7-4224-ac6d-82f3a078b971" />
-
-
-### 📜 Transaction History
-
-<img width="732" height="1600" alt="history" src="https://github.com/user-attachments/assets/3dd2e734-d38e-43e3-a4a1-071a42e701c2" />
-
-
-### 📄 Transaction Details
-
-<img width="1080" height="2358" alt="details" src="https://github.com/user-attachments/assets/2da13f24-98fd-4f26-9be7-5e14ce869661" />
-
-
-### 🔔 Transaction Notification
-
-<img width="732" height="1600" alt="noti" src="https://github.com/user-attachments/assets/aa2a635a-2f41-4f12-9c17-d877acd57331" />
-
+**Tejas Sunil Waske** – MCA, Jain University, Bangalore
 
 ---
 
-## 📌 Conclusion
-
-BankMate is a modern Android banking application developed using **Kotlin and XML**. The project demonstrates practical implementation of Android concepts such as **Activities, Fragments, Explicit Intents, Intent Extras, UI Components, Input Validation, Notifications, and Activity Lifecycle methods**.
-
-The application provides a simulated banking experience with account information, fund transfer, transaction details, transaction history, and transaction notifications.
-
-This project helped demonstrate the development of a structured, user-friendly Android application using fundamental Android development concepts.
-
----
-
-## 👨‍💻 Author
-
-**Tejas Sunil Waske**
-
-MCA Student
-Android Application Development using Kotlin & XML
+**END OF README**
